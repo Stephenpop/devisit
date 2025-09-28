@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Event - Owerri Grand Events Centre</title>
+    <meta name="description" content="Book your luxury event at Owerri Grand Events Centre. Easy online booking with instant availability check and invoice generation.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-section {
+            padding: 2rem 0 5rem;
+            background: var(--primary-ivory);
+            min-height: 100vh;
+        }
+        
+        .booking-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .booking-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            border: 2px solid #e0e0e0;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        
+        .step.active {
+            background: var(--accent-gold);
+            color: var(--white);
+            border-color: var(--accent-gold);
+        }
+        
+        .step.completed {
+            background: var(--primary-navy);
+            color: var(--white);
+            border-color: var(--primary-navy);
+        }
+        
+        .step-number {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--primary-navy);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.8rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        .step.active .step-number {
+            background: var(--white);
+            color: var(--accent-gold);
+        }
+        
+        .step.completed .step-number {
+            background: var(--accent-gold);
+            color: var(--primary-navy);
+        }
+        
+        .booking-form {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .form-step h2 {
+            font-family: var(--font-heading);
+            color: var(--primary-navy);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-navy);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        .venue-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .venue-option {
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--white);
+        }
+        
+        .venue-option:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .venue-option.selected {
+            border-color: var(--primary-navy);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+        }
+        
+        .venue-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .venue-info {
+            padding: 1.5rem;
+        }
+        
+        .venue-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-navy);
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+        }
+        
+        .venue-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+        
+        .venue-price {
+            font-weight: 600;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+        }
+        
+        .calendar-container {
+            margin: 2rem 0;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .add-ons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .add-on {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--white);
+        }
+        
+        .add-on:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-1px);
+        }
+        
+        .add-on input[type="checkbox"] {
+            margin-right: 1rem;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent-gold);
+        }
+        
+        .add-on.selected {
+            border-color: var(--primary-navy);
+            background: var(--primary-ivory);
+        }
+        
+        .add-on strong {
+            display: block;
+            color: var(--primary-navy);
+            margin-bottom: 0.3rem;
+        }
+        
+        .add-on p {
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .price-summary {
+            background: var(--primary-ivory);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin: 2rem 0;
+            border: 2px solid var(--accent-gold);
+        }
+        
+        .price-summary h3 {
+            font-family: var(--font-heading);
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 0.5rem;
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .price-row:last-child {
+            border-bottom: 2px solid var(--primary-navy);
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--primary-navy);
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            gap: 1rem;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-navy);
+            border: 2px solid var(--primary-navy);
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-navy);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        .booking-summary-card {
+            background: var(--white);
+            border: 2px solid var(--accent-gold);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .booking-summary-card h3 {
+            font-family: var(--font-heading);
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 0.5rem;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            padding: 0.5rem 0;
+        }
+        
+        .summary-item strong {
+            color: var(--primary-navy);
+        }
+        
+        /* Mobile Responsive Improvements */
+        @media (max-width: 768px) {
+            .booking-container {
+                padding: 1rem;
+            }
+            
+            .booking-form {
+                padding: 2rem 1rem;
+            }
+            
+            .booking-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step {
+                justify-content: center;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .venue-selection {
+                grid-template-columns: 1fr;
+            }
+            
+            .add-ons {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-navigation {
+                flex-direction: column;
+            }
+            
+            .form-step h2 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .step {
+                padding: 0.6rem 1rem;
+                font-size: 0.8rem;
+            }
+            
+            .step-number {
+                width: 20px;
+                height: 20px;
+                font-size: 0.7rem;
+                margin-right: 0.5rem;
+            }
+            
+            .venue-info {
+                padding: 1rem;
+            }
+            
+            .add-on {
+                padding: 1rem;
+            }
+        }
+
+        /* Hero Section Styling to Match Contact Page */
+        .page-hero {
+            height: 60vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-image {
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-overlay {
+            background: var(--overlay-dark);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-content {
+            text-align: center;
+            color: var(--white);
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+        
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Owerri Grand</h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="facilities.html" class="nav-link">Facilities</a>
+                <a href="events.html" class="nav-link">Events</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="booking.html" class="nav-link active">Book Now</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="hero-image" style="background-image: url('/placeholder.svg?height=400&width=1200');">
+            <div class="hero-overlay">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Book Your Perfect Event</h1>
+                        <p>Simple, secure, and instant booking for your special occasion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-section">
+        <div class="booking-container">
+            <div class="booking-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <span>Select Venue</span>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <span>Choose Date & Time</span>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <span>Event Details</span>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <span>Your Information</span>
+                </div>
+                <div class="step" data-step="5">
+                    <div class="step-number">5</div>
+                    <span>Confirmation</span>
+                </div>
+            </div>
+
+            <form id="booking-form" class="booking-form">
+                <div class="form-step active" data-step="1">
+                    <h2>Select Your Venue</h2>
+                    <div class="venue-selection">
+                        <div class="venue-option" data-venue="grand-ballroom" data-price="150000">
+                            <div class="venue-image" style="background-image: url('/placeholder.svg?height=180&width=280');"></div>
+                            <div class="venue-info">
+                                <h3>Grand Ballroom</h3>
+                                <p>Perfect for large weddings and galas</p>
+                                <p>Capacity: 500-800 guests</p>
+                                <div class="venue-price">₦150,000/hour</div>
+                            </div>
+                        </div>
+                        <div class="venue-option" data-venue="executive-lounge" data-price="100000">
+                            <div class="venue-image" style="background-image: url('/placeholder.svg?height=180&width=280');"></div>
+                            <div class="venue-info">
+                                <h3>Executive Lounge</h3>
+                                <p>Ideal for corporate events</p>
+                                <p>Capacity: 100-200 guests</p>
+                                <div class="venue-price">₦100,000/hour</div>
+                            </div>
+                        </div>
+                        <div class="venue-option" data-venue="garden-pavilion" data-price="80000">
+                            <div class="venue-image" style="background-image: url('/placeholder.svg?height=180&width=280');"></div>
+                            <div class="venue-info">
+                                <h3>Garden Pavilion</h3>
+                                <p>Beautiful outdoor celebrations</p>
+                                <p>Capacity: 200-400 guests</p>
+                                <div class="venue-price">₦80,000/hour</div>
+                            </div>
+                        </div>
+                        <div class="venue-option" data-venue="conference-hall" data-price="120000">
+                            <div class="venue-image" style="background-image: url('/placeholder.svg?height=180&width=280');"></div>
+                            <div class="venue-info">
+                                <h3>Conference Hall</h3>
+                                <p>Professional meetings and seminars</p>
+                                <p>Capacity: 150-300 guests</p>
+                                <div class="venue-price">₦120,000/hour</div>
+                            </div>
+                        </div>
+                        <div class="venue-option" data-venue="cultural-center" data-price="90000">
+                            <div class="venue-image" style="background-image: url('/placeholder.svg?height=180&width=280');"></div>
+                            <div class="venue-info">
+                                <h3>Cultural Center</h3>
+                                <p>Traditional and cultural events</p>
+                                <p>Capacity: 300-500 guests</p>
+                                <div class="venue-price">₦90,000/hour</div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="venue" id="selected-venue">
+                </div>
+
+                <div class="form-step" data-step="2">
+                    <h2>Choose Date & Time</h2>
+                    <div class="calendar-container">
+                        <div id="calendar"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-date">Selected Date</label>
+                        <input type="date" id="event-date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-time">Start Time</label>
+                        <select id="event-time" name="time" required>
+                            <option value="">Select Time</option>
+                            <option value="08:00">8:00 AM</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                            <option value="17:00">5:00 PM</option>
+                            <option value="18:00">6:00 PM</option>
+                            <option value="19:00">7:00 PM</option>
+                            <option value="20:00">8:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Duration (hours)</label>
+                        <select id="duration" name="duration" required>
+                            <option value="2">2 hours</option>
+                            <option value="3">3 hours</option>
+                            <option value="4" selected>4 hours</option>
+                            <option value="5">5 hours</option>
+                            <option value="6">6 hours</option>
+                            <option value="8">8 hours</option>
+                            <option value="12">12 hours</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="3">
+                    <h2>Event Details</h2>
+                    <div class="form-group">
+                        <label for="event-type">Event Type</label>
+                        <select id="event-type" name="event-type" required>
+                            <option value="">Select Event Type</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="corporate">Corporate Event</option>
+                            <option value="birthday">Birthday Celebration</option>
+                            <option value="cultural">Cultural Event</option>
+                            <option value="conference">Conference/Seminar</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Expected Number of Guests</label>
+                        <input type="number" id="guests" name="guests" min="10" max="1000" required>
+                    </div>
+                    
+                    <h3>Add-On Services</h3>
+                    <div class="add-ons">
+                        <div class="add-on" data-addon="catering">
+                            <input type="checkbox" name="add-ons" value="catering" id="catering">
+                            <div>
+                                <strong>Premium Catering</strong>
+                                <p>₦5,000 per person</p>
+                            </div>
+                        </div>
+                        <div class="add-on" data-addon="decoration">
+                            <input type="checkbox" name="add-ons" value="decoration" id="decoration">
+                            <div>
+                                <strong>Event Decoration</strong>
+                                <p>₦200,000</p>
+                            </div>
+                        </div>
+                        <div class="add-on" data-addon="photography">
+                            <input type="checkbox" name="add-ons" value="photography" id="photography">
+                            <div>
+                                <strong>Professional Photography</strong>
+                                <p>₦300,000</p>
+                            </div>
+                        </div>
+                        <div class="add-on" data-addon="security">
+                            <input type="checkbox" name="add-ons" value="security" id="security">
+                            <div>
+                                <strong>Security Services</strong>
+                                <p>₦50,000</p>
+                            </div>
+                        </div>
+                        <div class="add-on" data-addon="valet">
+                            <input type="checkbox" name="add-ons" value="valet" id="valet">
+                            <div>
+                                <strong>Valet Parking</strong>
+                                <p>₦100,000</p>
+                            </div>
+                        </div>
+                        <div class="add-on" data-addon="av-equipment">
+                            <input type="checkbox" name="add-ons" value="av-equipment" id="av-equipment">
+                            <div>
+                                <strong>AV Equipment</strong>
+                                <p>₦150,000</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="special-requests">Special Requests</label>
+                        <textarea id="special-requests" name="special-requests" rows="4" placeholder="Any special requirements or requests for your event..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="4">
+                    <h2>Your Information</h2>
+                    <div class="form-group">
+                        <label for="customer-name">Full Name *</label>
+                        <input type="text" id="customer-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-email">Email Address *</label>
+                        <input type="email" id="customer-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-phone">Phone Number *</label>
+                        <input type="tel" id="customer-phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-organization">Organization (Optional)</label>
+                        <input type="text" id="customer-organization" name="organization">
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="5">
+                    <h2>Booking Summary</h2>
+                    <div id="booking-summary" class="booking-summary-card"></div>
+                    <div class="price-summary">
+                        <h3>Cost Breakdown</h3>
+                        <div class="price-row">
+                            <span>Venue Cost:</span>
+                            <span id="venue-cost">₦0</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Add-ons:</span>
+                            <span id="addons-cost">₦0</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Total Cost:</span>
+                            <span id="total-price">₦0</span>
+                        </div>
+                    </div>
+                    <p><small>* A 50% deposit is required to confirm your booking. The remaining balance is due 7 days before your event.</small></p>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" id="prev-btn" class="btn-secondary" style="display: none;">Previous</button>
+                    <button type="button" id="next-btn" class="cta-button">Next</button>
+                    <button type="submit" id="submit-btn" class="cta-button" style="display: none;">Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Owerri Grand Events Centre</h3>
+                    <p>Where elegance meets excellence in the heart of Imo State.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="facilities.html">Facilities</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="events.html#weddings">Weddings</a></li>
+                        <li><a href="events.html#corporate">Corporate Events</a></li>
+                        <li><a href="events.html#cultural">Cultural Celebrations</a></li>
+                        <li><a href="booking.html">Online Booking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Owerri Road, Imo State, Nigeria</p>
+                    <p><i class="fas fa-phone"></i> +234 803 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@owerrigrand.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Owerri Grand Events Centre. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+        let selectedVenue = null;
+        let selectedVenuePrice = 0;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeBookingForm();
+            initializeCalendar();
+        });
+
+        function initializeBookingForm() {
+            document.querySelectorAll('.venue-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.venue-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedVenue = this.dataset.venue;
+                    selectedVenuePrice = parseInt(this.dataset.price);
+                    document.getElementById('selected-venue').value = selectedVenue;
+                    updatePricing();
+                });
+            });
+
+            document.querySelectorAll('.add-on').forEach(addon => {
+                addon.addEventListener('click', function() {
+                    const checkbox = this.querySelector('input[type="checkbox"]');
+                    checkbox.checked = !checkbox.checked;
+                    this.classList.toggle('selected', checkbox.checked);
+                    updatePricing();
+                });
+            });
+
+            document.getElementById('next-btn').addEventListener('click', nextStep);
+            document.getElementById('prev-btn').addEventListener('click', prevStep);
+            
+            document.getElementById('duration').addEventListener('change', updatePricing);
+            document.getElementById('guests').addEventListener('input', updatePricing);
+
+            document.getElementById('booking-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (window.OweriGrandApp && window.OweriGrandApp.handleBookingSubmission) {
+                    window.OweriGrandApp.handleBookingSubmission(e);
+                } else {
+                    handleBookingSubmission(e);
+                }
+            });
+        }
+
+        function initializeCalendar() {
+            const calendarEl = document.getElementById('calendar');
+            const calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                selectable: true,
+                selectMirror: true,
+                dayMaxEvents: true,
+                weekends: true,
+                events: [
+                    {
+                        title: 'Booked',
+                        start: '2025-10-25',
+                        color: '#dc3545'
+                    },
+                    {
+                        title: 'Booked',
+                        start: '2025-10-31',
+                        color: '#dc3545'
+                    }
+                ],
+                select: function(info) {
+                    document.getElementById('event-date').value = info.startStr;
+                    calendar.unselect();
+                },
+                validRange: {
+                    start: new Date().toISOString().split('T')[0]
+                }
+            });
+            calendar.render();
+        }
+
+        function nextStep() {
+            if (validateCurrentStep()) {
+                if (currentStep < totalSteps) {
+                    currentStep++;
+                    updateStepDisplay();
+                }
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepDisplay();
+            }
+        }
+
+        function updateStepDisplay() {
+            document.querySelectorAll('.step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index + 1 < currentStep) {
+                    step.classList.add('completed');
+                } else if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                }
+            });
+
+            document.querySelectorAll('.form-step').forEach((step, index) => {
+                step.classList.remove('active');
+                if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                }
+            });
+
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            prevBtn.style.display = currentStep > 1 ? 'block' : 'none';
+            
+            if (currentStep === totalSteps) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'block';
+                updateBookingSummary();
+            } else {
+                nextBtn.style.display = 'block';
+                submitBtn.style.display = 'none';
+            }
+        }
+
+        function validateCurrentStep() {
+            switch (currentStep) {
+                case 1:
+                    if (!selectedVenue) {
+                        alert('Please select a venue');
+                        return false;
+                    }
+                    break;
+                case 2:
+                    const date = document.getElementById('event-date').value;
+                    const time = document.getElementById('event-time').value;
+                    if (!date || !time) {
+                        alert('Please select date and time');
+                        return false;
+                    }
+                    break;
+                case 3:
+                    const eventType = document.getElementById('event-type').value;
+                    const guests = document.getElementById('guests').value;
+                    if (!eventType || !guests) {
+                        alert('Please fill in event details');
+                        return false;
+                    }
+                    break;
+                case 4:
+                    const name = document.getElementById('customer-name').value;
+                    const email = document.getElementById('customer-email').value;
+                    const phone = document.getElementById('customer-phone').value;
+                    if (!name || !email || !phone) {
+                        alert('Please fill in your contact information');
+                        return false;
+                    }
+                    break;
+            }
+            return true;
+        }
+
+        function updatePricing() {
+            if (!selectedVenue) return;
+
+            const duration = parseInt(document.getElementById('duration').value) || 4;
+            const guests = parseInt(document.getElementById('guests').value) || 0;
+            
+            const venueCost = selectedVenuePrice * duration;
+            
+            let addOnsCost = 0;
+            const selectedAddOns = document.querySelectorAll('.add-on input[type="checkbox"]:checked');
+            
+            selectedAddOns.forEach(addon => {
+                switch (addon.value) {
+                    case 'catering':
+                        addOnsCost += 5000 * guests;
+                        break;
+                    case 'decoration':
+                        addOnsCost += 200000;
+                        break;
+                    case 'photography':
+                        addOnsCost += 300000;
+                        break;
+                    case 'security':
+                        addOnsCost += 50000;
+                        break;
+                    case 'valet':
+                        addOnsCost += 100000;
+                        break;
+                    case 'av-equipment':
+                        addOnsCost += 150000;
+                        break;
+                }
+            });
+            
+            const totalCost = venueCost + addOnsCost;
+            
+            document.getElementById('venue-cost').textContent = `₦${venueCost.toLocaleString()}`;
+            document.getElementById('addons-cost').textContent = `₦${addOnsCost.toLocaleString()}`;
+            document.getElementById('total-price').textContent = `₦${totalCost.toLocaleString()}`;
+        }
+
+        function updateBookingSummary() {
+            const summary = document.getElementById('booking-summary');
+            const venue = document.querySelector('.venue-option.selected h3').textContent;
+            const date = document.getElementById('event-date').value;
+            const time = document.getElementById('event-time').value;
+            const duration = document.getElementById('duration').value;
+            const eventType = document.getElementById('event-type').value;
+            const guests = document.getElementById('guests').value;
+            const name = document.getElementById('customer-name').value;
+            const email = document.getElementById('customer-email').value;
+            
+            const selectedAddOns = Array.from(document.querySelectorAll('.add-on input[type="checkbox"]:checked'))
+                .map(addon => addon.parentElement.querySelector('strong').textContent);
+            
+            summary.innerHTML = `
+                <div style="background: var(--primary-ivory); padding: 2rem; border-radius: var(--border-radius); margin-bottom: 2rem;">
+                    <h3>Event Details</h3>
+                    <p><strong>Venue:</strong> ${venue}</p>
+                    <p><strong>Date:</strong> ${new Date(date).toLocaleDateString()}</p>
+                    <p><strong>Time:</strong> ${time}</p>
+                    <p><strong>Duration:</strong> ${duration} hours</p>
+                    <p><strong>Event Type:</strong> ${eventType}</p>
+                    <p><strong>Guests:</strong> ${guests}</p>
+                    ${selectedAddOns.length > 0 ? `<p><strong>Add-ons:</strong> ${selectedAddOns.join(', ')}</p>` : ''}
+                    
+                    <h3 style="margin-top: 2rem;">Contact Information</h3>
+                    <p><strong>Name:</strong> ${name}</p>
+                    <p><strong>Email:</strong> ${email}</p>
+                </div>
+            `;
+            
+            updatePricing();
+        }
+
+        function handleBookingSubmission(e) {
+            // Placeholder for form submission logic
+            alert('Booking submitted successfully! You will receive a confirmation email shortly.');
+        }
+    </script>
+</body>
+</html>

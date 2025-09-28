@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Owerri Grand Events Centre</title>
+    <meta name="description" content="Explore our stunning gallery showcasing weddings, corporate events, cultural celebrations, and venue spaces at Owerri Grand Events Centre.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Owerri Grand</h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="facilities.html" class="nav-link">Facilities</a>
+                <a href="events.html" class="nav-link">Events</a>
+                <a href="gallery.html" class="nav-link active">Gallery</a>
+                <a href="booking.html" class="nav-link">Book Now</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="hero-image" style="background-image: url('/placeholder.svg?height=600&width=1200');">
+            <div class="hero-overlay">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Event Gallery</h1>
+                        <p>Witness the magic of unforgettable celebrations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Filter -->
+    <section class="gallery-filter">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Events</button>
+                <button class="filter-btn" data-filter="weddings">Weddings</button>
+                <button class="filter-btn" data-filter="corporate">Corporate</button>
+                <button class="filter-btn" data-filter="cultural">Cultural</button>
+                <button class="filter-btn" data-filter="social">Social</button>
+                <button class="filter-btn" data-filter="venues">Venues</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Gallery -->
+    <section class="main-gallery">
+        <div class="container">
+            <div class="gallery-masonry" id="gallery-masonry">
+                <!-- Wedding Photos -->
+                <div class="gallery-item" data-category="weddings">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Wedding Ceremony - Grand Ballroom">
+                        <img src="/placeholder.svg?height=400&width=600" alt="Wedding Ceremony" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Wedding Ceremony</h4>
+                                <p>Grand Ballroom</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="weddings">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Wedding Reception Setup">
+                        <img src="/placeholder.svg?height=300&width=600" alt="Wedding Reception" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Reception Setup</h4>
+                                <p>Wedding Celebration</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="weddings">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Bridal Suite Preparation">
+                        <img src="/placeholder.svg?height=500&width=600" alt="Bridal Suite" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Bridal Suite</h4>
+                                <p>Getting Ready</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="weddings">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Wedding Dance Floor">
+                        <img src="/placeholder.svg?height=350&width=600" alt="Dance Floor" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Dance Floor</h4>
+                                <p>Celebration Time</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Corporate Events -->
+                <div class="gallery-item" data-category="corporate">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Corporate Conference - Conference Hall">
+                        <img src="/placeholder.svg?height=400&width=600" alt="Corporate Conference" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Corporate Conference</h4>
+                                <p>Conference Hall</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="corporate">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Networking Event">
+                        <img src="/placeholder.svg?height=300&width=600" alt="Networking Event" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Networking Event</h4>
+                                <p>Executive Lounge</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="corporate">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Product Launch Event">
+                        <img src="/placeholder.svg?height=450&width=600" alt="Product Launch" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Product Launch</h4>
+                                <p>Grand Ballroom</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Cultural Events -->
+                <div class="gallery-item" data-category="cultural">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Traditional Wedding Ceremony">
+                        <img src="/placeholder.svg?height=400&width=600" alt="Traditional Wedding" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Traditional Wedding</h4>
+                                <p>Cultural Center</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="cultural">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="New Yam Festival">
+                        <img src="/placeholder.svg?height=350&width=600" alt="Yam Festival" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>New Yam Festival</h4>
+                                <p>Cultural Celebration</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="cultural">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Cultural Dance Performance">
+                        <img src="/placeholder.svg?height=300&width=600" alt="Cultural Dance" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Cultural Dance</h4>
+                                <p>Performance Stage</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Social Events -->
+                <div class="gallery-item" data-category="social">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Birthday Celebration">
+                        <img src="/placeholder.svg?height=400&width=600" alt="Birthday Party" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Birthday Celebration</h4>
+                                <p>Executive Lounge</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="social">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Anniversary Dinner">
+                        <img src="/placeholder.svg?height=350&width=600" alt="Anniversary Dinner" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Anniversary Dinner</h4>
+                                <p>Garden Pavilion</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="social">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Graduation Party">
+                        <img src="/placeholder.svg?height=300&width=600" alt="Graduation Party" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Graduation Party</h4>
+                                <p>Conference Hall</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Venue Photos -->
+                <div class="gallery-item" data-category="venues">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Grand Ballroom Interior">
+                        <img src="/placeholder.svg?height=400&width=600" alt="Grand Ballroom" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Grand Ballroom</h4>
+                                <p>Main Venue</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="venues">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Garden Pavilion">
+                        <img src="/placeholder.svg?height=350&width=600" alt="Garden Pavilion" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Garden Pavilion</h4>
+                                <p>Outdoor Venue</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="venues">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Executive Lounge">
+                        <img src="/placeholder.svg?height=300&width=600" alt="Executive Lounge" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Executive Lounge</h4>
+                                <p>Corporate Venue</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="venues">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Cultural Center">
+                        <img src="/placeholder.svg?height=450&width=600" alt="Cultural Center" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Cultural Center</h4>
+                                <p>Traditional Venue</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="venues">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Conference Hall">
+                        <img src="/placeholder.svg?height=350&width=600" alt="Conference Hall" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Conference Hall</h4>
+                                <p>Meeting Venue</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="venues">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Executive Boardroom">
+                        <img src="/placeholder.svg?height=300&width=600" alt="Boardroom" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Executive Boardroom</h4>
+                                <p>Private Meetings</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Additional Mixed Content -->
+                <div class="gallery-item" data-category="weddings">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Wedding Cake Cutting">
+                        <img src="/placeholder.svg?height=400&width=600" alt="Cake Cutting" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Cake Cutting</h4>
+                                <p>Special Moment</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="corporate">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Corporate Gala Dinner">
+                        <img src="/placeholder.svg?height=350&width=600" alt="Corporate Gala" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Corporate Gala</h4>
+                                <p>Awards Night</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="cultural">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Traditional Feast">
+                        <img src="/placeholder.svg?height=300&width=600" alt="Traditional Feast" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Traditional Feast</h4>
+                                <p>Cultural Dining</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="gallery-item" data-category="social">
+                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Family Reunion">
+                        <img src="/placeholder.svg?height=450&width=600" alt="Family Reunion" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-content">
+                                <h4>Family Reunion</h4>
+                                <p>Together Again</p>
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-section">
+                <button class="load-more-btn" id="loadMoreBtn">Load More Photos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Stats -->
+    <section class="gallery-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Events Hosted</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Happy Couples</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Corporate Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Cultural Celebrations</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Video -->
+    <section class="featured-video">
+        <div class="container">
+            <h2 class="section-title">Experience Our Venues</h2>
+            <div class="video-container">
+                <div class="video-placeholder" style="background-image: url('/placeholder.svg?height=400&width=800');">
+                    <div class="video-overlay">
+                        <button class="play-button" aria-label="Play video tour">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <h3>Virtual Venue Tour</h3>
+                        <p>Take a virtual tour of our stunning facilities</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-background" style="background-image: url('/placeholder.svg?height=400&width=1200');">
+            <div class="cta-overlay">
+                <div class="container">
+                    <div class="cta-content">
+                        <h2>Ready to Create Your Own Memories?</h2>
+                        <p>Let us help you plan an event that will be remembered forever</p>
+                        <div class="cta-buttons">
+                            <a href="booking.html" class="cta-button">Book Your Event</a>
+                            <a href="contact.html" class="cta-button-secondary">Schedule Visit</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Owerri Grand Events Centre</h3>
+                    <p>Where elegance meets excellence in the heart of Imo State.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="facilities.html">Facilities</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="events.html#weddings">Weddings</a></li>
+                        <li><a href="events.html#corporate">Corporate Events</a></li>
+                        <li><a href="events.html#cultural">Cultural Celebrations</a></li>
+                        <li><a href="booking.html">Online Booking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Owerri Road, Imo State, Nigeria</p>
+                    <p><i class="fas fa-phone"></i> +234 803 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@owerrigrand.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Owerri Grand Events Centre. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Fancybox
+            Fancybox.bind("[data-fancybox]", {
+                Toolbar: {
+                    display: {
+                        left: ["infobar"],
+                        middle: [
+                            "zoomIn",
+                            "zoomOut",
+                            "toggle1to1",
+                            "rotateCCW",
+                            "rotateCW",
+                            "flipX",
+                            "flipY",
+                        ],
+                        right: ["slideshow", "thumbs", "close"],
+                    },
+                },
+                Thumbs: {
+                    autoStart: false,
+                },
+            });
+
+            // Gallery filtering
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter gallery items
+                    galleryItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1)';
+                            }, 10);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                item.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+
+            // Load more functionality
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            let currentlyVisible = 20; // Initially show 20 items
+            
+            // Initially hide items beyond the first 20
+            galleryItems.forEach((item, index) => {
+                if (index >= currentlyVisible) {
+                    item.style.display = 'none';
+                }
+            });
+
+            loadMoreBtn.addEventListener('click', function() {
+                const hiddenItems = Array.from(galleryItems).slice(currentlyVisible, currentlyVisible + 8);
+                
+                hiddenItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 10);
+                    }, index * 100);
+                });
+                
+                currentlyVisible += 8;
+                
+                if (currentlyVisible >= galleryItems.length) {
+                    loadMoreBtn.style.display = 'none';
+                }
+            });
+
+            // Video play button
+            const playButton = document.querySelector('.play-button');
+            if (playButton) {
+                playButton.addEventListener('click', function() {
+                    // In a real implementation, this would open a video modal or redirect to video
+                    alert('Video tour would play here. This is a demo.');
+                });
+            }
+
+            // Animate stats on scroll
+            const observerOptions = {
+                threshold: 0.5,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const statNumbers = entry.target.querySelectorAll('.stat-number');
+                        statNumbers.forEach(stat => {
+                            const finalNumber = stat.textContent;
+                            const number = parseInt(finalNumber.replace(/\D/g, ''));
+                            const suffix = finalNumber.replace(/\d/g, '');
+                            
+                            let current = 0;
+                            const increment = number / 50;
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= number) {
+                                    stat.textContent = number + suffix;
+                                    clearInterval(timer);
+                                } else {
+                                    stat.textContent = Math.floor(current) + suffix;
+                                }
+                            }, 30);
+                        });
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const statsSection = document.querySelector('.gallery-stats');
+            if (statsSection) {
+                statsObserver.observe(statsSection);
+            }
+        });
+    </script>
+</body>
+</html>
