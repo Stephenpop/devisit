@@ -13,6 +13,20 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
     <link rel="stylesheet" href="styles.css">
     <style>
+        :root {
+            --primary-ivory: #f9f5f0;
+            --white: #ffffff;
+            --primary-navy: #1a2e5a;
+            --accent-gold: #d4af37;
+            --text-light: #666666;
+            --overlay-dark: rgba(0, 0, 0, 0.5);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
         .booking-section {
             padding: 2rem 0 5rem;
             background: var(--primary-ivory);
@@ -287,13 +301,14 @@
             background: transparent;
             color: var(--primary-navy);
             border: 2px solid var(--primary-navy);
-            padding: 1rem 2rem;
+            padding: 0.8rem 1.5rem;
             border-radius: var(--border-radius);
             cursor: pointer;
             transition: var(--transition);
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
+            font-size: 1rem;
         }
         
         .btn-secondary:hover {
@@ -336,7 +351,7 @@
             }
             
             .booking-form {
-                padding: 2rem 1rem;
+                padding: 1.5rem;
             }
             
             .booking-steps {
@@ -347,30 +362,9 @@
             .step {
                 justify-content: center;
                 width: 100%;
-                max-width: 300px;
-            }
-            
-            .venue-selection {
-                grid-template-columns: 1fr;
-            }
-            
-            .add-ons {
-                grid-template-columns: 1fr;
-            }
-            
-            .form-navigation {
-                flex-direction: column;
-            }
-            
-            .form-step h2 {
-                font-size: 1.5rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .step {
+                max-width: 250px;
                 padding: 0.6rem 1rem;
-                font-size: 0.8rem;
+                font-size: 0.85rem;
             }
             
             .step-number {
@@ -380,12 +374,120 @@
                 margin-right: 0.5rem;
             }
             
+            .venue-selection {
+                grid-template-columns: 1fr;
+            }
+            
+            .venue-image {
+                height: 150px;
+            }
+            
             .venue-info {
                 padding: 1rem;
             }
             
+            .venue-info h3 {
+                font-size: 1.1rem;
+            }
+            
+            .venue-info p {
+                font-size: 0.8rem;
+            }
+            
+            .venue-price {
+                font-size: 1rem;
+            }
+            
+            .add-ons {
+                grid-template-columns: 1fr;
+            }
+            
             .add-on {
                 padding: 1rem;
+            }
+            
+            .add-on strong {
+                font-size: 0.9rem;
+            }
+            
+            .add-on p {
+                font-size: 0.85rem;
+            }
+            
+            .form-navigation {
+                flex-direction: column;
+            }
+            
+            .btn-secondary,
+            .cta-button {
+                width: 100%;
+                padding: 0.7rem;
+                font-size: 0.9rem;
+            }
+            
+            .form-step h2 {
+                font-size: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .price-summary {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .booking-container {
+                padding: 0.5rem;
+            }
+            
+            .booking-form {
+                padding: 1rem;
+            }
+            
+            .step {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.75rem;
+                max-width: 200px;
+            }
+            
+            .venue-image {
+                height: 120px;
+            }
+            
+            .venue-info h3 {
+                font-size: 1rem;
+            }
+            
+            .venue-info p {
+                font-size: 0.7rem;
+            }
+            
+            .venue-price {
+                font-size: 0.9rem;
+            }
+            
+            .add-on {
+                padding: 0.8rem;
+            }
+            
+            .add-on strong {
+                font-size: 0.85rem;
+            }
+            
+            .add-on p {
+                font-size: 0.8rem;
+            }
+            
+            .form-step h2 {
+                font-size: 1.2rem;
+            }
+            
+            .price-summary h3 {
+                font-size: 1.1rem;
+            }
+            
+            .price-row {
+                font-size: 0.9rem;
             }
         }
 
@@ -440,7 +542,7 @@
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <div class="nav-logo">
-                <h2>Owerri Grand</h2>
+                <h2>DEVISIT</h2>
             </div>
             <div class="nav-menu" id="nav-menu">
                 <a href="index.html" class="nav-link">Home</a>
@@ -460,11 +562,11 @@
     </nav>
 
     <section class="page-hero">
-        <div class="hero-image" style="background-image: url('/placeholder.svg?height=400&width=1200');">
+        <div class="hero-image" style="background-image: url('images/hero3.jpg');">
             <div class="hero-overlay">
                 <div class="container">
                     <div class="hero-content">
-                        <h1>Book Your Perfect Event</h1>
+                        <h1>Devist</h1>
                         <p>Simple, secure, and instant booking for your special occasion</p>
                     </div>
                 </div>
@@ -502,7 +604,7 @@
                     <h2>Select Your Venue</h2>
                     <div class="venue-selection">
                         <div class="venue-option" data-venue="grand-ballroom" data-price="150000">
-                            <div class="venue-image" style="background-image: url('/placeholder.svg?height=180&width=280');"></div>
+                            <div class="venue-image" style="background-image: url('images/hero3.jpg');"></div>
                             <div class="venue-info">
                                 <h3>Grand Ballroom</h3>
                                 <p>Perfect for large weddings and galas</p>
@@ -511,7 +613,7 @@
                             </div>
                         </div>
                         <div class="venue-option" data-venue="executive-lounge" data-price="100000">
-                            <div class="venue-image" style="background-image: url('/placeholder.svg?height=180&width=280');"></div>
+                            <div class="venue-image" style="background-image: url('images/hero.jpg');"></div>
                             <div class="venue-info">
                                 <h3>Executive Lounge</h3>
                                 <p>Ideal for corporate events</p>
@@ -520,7 +622,7 @@
                             </div>
                         </div>
                         <div class="venue-option" data-venue="garden-pavilion" data-price="80000">
-                            <div class="venue-image" style="background-image: url('/placeholder.svg?height=180&width=280');"></div>
+                            <div class="venue-image" style="background-image: url('images/k.jpg');"></div>
                             <div class="venue-info">
                                 <h3>Garden Pavilion</h3>
                                 <p>Beautiful outdoor celebrations</p>
@@ -529,7 +631,7 @@
                             </div>
                         </div>
                         <div class="venue-option" data-venue="conference-hall" data-price="120000">
-                            <div class="venue-image" style="background-image: url('/placeholder.svg?height=180&width=280');"></div>
+                            <div class="venue-image" style="background-image: url('images/m.jpg');"></div>
                             <div class="venue-info">
                                 <h3>Conference Hall</h3>
                                 <p>Professional meetings and seminars</p>
@@ -538,7 +640,7 @@
                             </div>
                         </div>
                         <div class="venue-option" data-venue="cultural-center" data-price="90000">
-                            <div class="venue-image" style="background-image: url('/placeholder.svg?height=180&width=280');"></div>
+                            <div class="venue-image" style="background-image: url('images/l.jpg');"></div>
                             <div class="venue-info">
                                 <h3>Cultural Center</h3>
                                 <p>Traditional and cultural events</p>

@@ -113,6 +113,79 @@ body {
   transition: var(--transition);
 }
 
+
+
+
+
+
+/* Ensure hero section allows scrolling */
+.hero {
+    height: auto; /* Remove fixed height */
+    min-height: 100vh; /* Minimum height to fill viewport */
+    position: relative;
+    overflow: visible; /* Allow scrolling past hero */
+}
+
+/* Adjust Swiper container */
+.hero-swiper {
+    height: auto; /* Allow dynamic height based on content */
+}
+
+/* Ensure slides adapt to content */
+.hero-slide {
+    height: auto; /* Remove fixed height */
+    min-height: 100vh; /* Minimum height to fill viewport */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ensure content is centered and doesn’t overflow unexpectedly */
+.hero-content {
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+    z-index: 1; /* Ensure content is above background */
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 80vh; /* Adjust for smaller screens */
+    }
+    
+    .hero-slide {
+        min-height: 80vh;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+}
+
+/* General overflow fix for body */
+body {
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+    overflow-y: auto; /* Ensure vertical scrolling works */
+}
+
+
+
+
+
+
+
+
+
+
+
+
 /* Hero Section */
 .hero {
   height: 100vh;

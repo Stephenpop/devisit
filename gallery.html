@@ -13,6 +13,113 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css">
     <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .photo-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 300px; /* Fixed height for visibility */
+            object-fit: cover; /* Ensure image fills container */
+            display: block;
+            border-radius: 8px;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            border-radius: 8px;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-card:hover .photo-overlay {
+            opacity: 1;
+        }
+
+        .overlay-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .overlay-info p {
+            font-size: 0.9rem;
+        }
+
+        .overlay-info i {
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-card img {
+                height: 250px;
+            }
+
+            .overlay-info h4 {
+                font-size: 1rem;
+            }
+
+            .overlay-info p {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-card img {
+                height: 200px;
+            }
+        }
+
+        /* Fallback for broken images */
+        .photo-card img[src=""] {
+            background-color: #f0f0f0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            text-align: center;
+            height: 300px;
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -38,7 +145,7 @@
     </nav>
 
     <section class="page-hero">
-        <div class="hero-image" style="background-image: url('/placeholder.svg?height=600&width=1200');">
+        <div class="hero-image" style="background-image: url('images/hero.jpg');">
             <div class="hero-overlay">
                 <div class="container">
                     <div class="hero-content">
@@ -67,13 +174,13 @@
     <!-- Main Gallery -->
     <section class="main-gallery">
         <div class="container">
-            <div class="gallery-masonry" id="gallery-masonry">
+            <div class="photo-grid" id="gallery-masonry">
                 <!-- Wedding Photos -->
-                <div class="gallery-item" data-category="weddings">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Wedding Ceremony - Grand Ballroom">
-                        <img src="/placeholder.svg?height=400&width=600" alt="Wedding Ceremony" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="weddings">
+                    <a href="images/hero3.jpg" data-fancybox="gallery" data-caption="Wedding Ceremony - Grand Ballroom">
+                        <img src="images/hero3.jpg" alt="Wedding Ceremony" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Wedding Ceremony</h4>
                                 <p>Grand Ballroom</p>
                                 <i class="fas fa-search-plus"></i>
@@ -82,11 +189,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="weddings">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Wedding Reception Setup">
-                        <img src="/placeholder.svg?height=300&width=600" alt="Wedding Reception" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="weddings">
+                    <a href="images/hero.jpg" data-fancybox="gallery" data-caption="Wedding Reception Setup">
+                        <img src="images/hero.jpg" alt="Wedding Reception" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Reception Setup</h4>
                                 <p>Wedding Celebration</p>
                                 <i class="fas fa-search-plus"></i>
@@ -95,11 +202,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="weddings">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Bridal Suite Preparation">
-                        <img src="/placeholder.svg?height=500&width=600" alt="Bridal Suite" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="weddings">
+                    <a href="images/k.jpg" data-fancybox="gallery" data-caption="Bridal Suite Preparation">
+                        <img src="images/k.jpg" alt="Bridal Suite" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Bridal Suite</h4>
                                 <p>Getting Ready</p>
                                 <i class="fas fa-search-plus"></i>
@@ -108,11 +215,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="weddings">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Wedding Dance Floor">
-                        <img src="/placeholder.svg?height=350&width=600" alt="Dance Floor" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="weddings">
+                    <a href="images/m.jpg" data-fancybox="gallery" data-caption="Wedding Dance Floor">
+                        <img src="images/m.jpg" alt="Dance Floor" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Dance Floor</h4>
                                 <p>Celebration Time</p>
                                 <i class="fas fa-search-plus"></i>
@@ -122,11 +229,11 @@
                 </div>
 
                 <!-- Corporate Events -->
-                <div class="gallery-item" data-category="corporate">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Corporate Conference - Conference Hall">
-                        <img src="/placeholder.svg?height=400&width=600" alt="Corporate Conference" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="corporate">
+                    <a href="images/k.jpg" data-fancybox="gallery" data-caption="Corporate Conference - Conference Hall">
+                        <img src="images/k.jpg" alt="Corporate Conference" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Corporate Conference</h4>
                                 <p>Conference Hall</p>
                                 <i class="fas fa-search-plus"></i>
@@ -135,11 +242,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="corporate">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Networking Event">
-                        <img src="/placeholder.svg?height=300&width=600" alt="Networking Event" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="corporate">
+                    <a href="images/f.jpg" data-fancybox="gallery" data-caption="Networking Event">
+                        <img src="images/f.jpg" alt="Networking Event" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Networking Event</h4>
                                 <p>Executive Lounge</p>
                                 <i class="fas fa-search-plus"></i>
@@ -148,11 +255,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="corporate">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Product Launch Event">
-                        <img src="/placeholder.svg?height=450&width=600" alt="Product Launch" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="corporate">
+                    <a href="images/images (8).jpeg" data-fancybox="gallery" data-caption="Product Launch Event">
+                        <img src="images/images (8).jpeg" alt="Product Launch" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Product Launch</h4>
                                 <p>Grand Ballroom</p>
                                 <i class="fas fa-search-plus"></i>
@@ -162,11 +269,11 @@
                 </div>
 
                 <!-- Cultural Events -->
-                <div class="gallery-item" data-category="cultural">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Traditional Wedding Ceremony">
-                        <img src="/placeholder.svg?height=400&width=600" alt="Traditional Wedding" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="cultural">
+                    <a href="images/l.jpg" data-fancybox="gallery" data-caption="Traditional Wedding Ceremony">
+                        <img src="images/l.jpg" alt="Traditional Wedding" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Traditional Wedding</h4>
                                 <p>Cultural Center</p>
                                 <i class="fas fa-search-plus"></i>
@@ -175,11 +282,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="cultural">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="New Yam Festival">
-                        <img src="/placeholder.svg?height=350&width=600" alt="Yam Festival" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="cultural">
+                    <a href="images/h2.jpg" data-fancybox="gallery" data-caption="New Yam Festival">
+                        <img src="images/h2.jpg" alt="Yam Festival" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>New Yam Festival</h4>
                                 <p>Cultural Celebration</p>
                                 <i class="fas fa-search-plus"></i>
@@ -188,11 +295,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="cultural">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Cultural Dance Performance">
-                        <img src="/placeholder.svg?height=300&width=600" alt="Cultural Dance" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="cultural">
+                    <a href="images/catering.jpg" data-fancybox="gallery" data-caption="Cultural Dance Performance">
+                        <img src="images/catering.jpg" alt="Cultural Dance" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Cultural Dance</h4>
                                 <p>Performance Stage</p>
                                 <i class="fas fa-search-plus"></i>
@@ -202,11 +309,11 @@
                 </div>
 
                 <!-- Social Events -->
-                <div class="gallery-item" data-category="social">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Birthday Celebration">
-                        <img src="/placeholder.svg?height=400&width=600" alt="Birthday Party" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="social">
+                    <a href="images/IMG-20250928-WA0019.jpg" data-fancybox="gallery" data-caption="Birthday Celebration">
+                        <img src="images/IMG-20250928-WA0019.jpg" alt="Birthday Party" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Birthday Celebration</h4>
                                 <p>Executive Lounge</p>
                                 <i class="fas fa-search-plus"></i>
@@ -215,11 +322,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="social">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Anniversary Dinner">
-                        <img src="/placeholder.svg?height=350&width=600" alt="Anniversary Dinner" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="social">
+                    <a href="images/premium_photo-1724753995771-8ee6954e78da.jpeg" data-fancybox="gallery" data-caption="Anniversary Dinner">
+                        <img src="images/premium_photo-1724753995771-8ee6954e78da.jpeg" alt="Anniversary Dinner" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Anniversary Dinner</h4>
                                 <p>Garden Pavilion</p>
                                 <i class="fas fa-search-plus"></i>
@@ -228,11 +335,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="social">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Graduation Party">
-                        <img src="/placeholder.svg?height=300&width=600" alt="Graduation Party" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="social">
+                    <a href="images/q.jpg" data-fancybox="gallery" data-caption="Graduation Party">
+                        <img src="images/q.jpg" alt="Graduation Party" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Graduation Party</h4>
                                 <p>Conference Hall</p>
                                 <i class="fas fa-search-plus"></i>
@@ -242,11 +349,11 @@
                 </div>
 
                 <!-- Venue Photos -->
-                <div class="gallery-item" data-category="venues">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Grand Ballroom Interior">
-                        <img src="/placeholder.svg?height=400&width=600" alt="Grand Ballroom" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="venues">
+                    <a href="images/q.jpg" data-fancybox="gallery" data-caption="Grand Ballroom Interior">
+                        <img src="images/q.jpg" alt="Grand Ballroom" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Grand Ballroom</h4>
                                 <p>Main Venue</p>
                                 <i class="fas fa-search-plus"></i>
@@ -255,11 +362,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="venues">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Garden Pavilion">
-                        <img src="/placeholder.svg?height=350&width=600" alt="Garden Pavilion" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="venues">
+                    <a href="images/valet.jpg" data-fancybox="gallery" data-caption="Garden Pavilion">
+                        <img src="images/valet.jpg" alt="Garden Pavilion" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Garden Pavilion</h4>
                                 <p>Outdoor Venue</p>
                                 <i class="fas fa-search-plus"></i>
@@ -268,11 +375,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="venues">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Executive Lounge">
-                        <img src="/placeholder.svg?height=300&width=600" alt="Executive Lounge" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="venues">
+                    <a href="images/images (7).jpeg" data-fancybox="gallery" data-caption="Executive Lounge">
+                        <img src="images/images (7).jpeg" alt="Executive Lounge" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Executive Lounge</h4>
                                 <p>Corporate Venue</p>
                                 <i class="fas fa-search-plus"></i>
@@ -281,11 +388,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="venues">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Cultural Center">
-                        <img src="/placeholder.svg?height=450&width=600" alt="Cultural Center" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="venues">
+                    <a href="images/IMG-20250928-WA0019.jpg" data-fancybox="gallery" data-caption="Cultural Center">
+                        <img src="images/IMG-20250928-WA0019.jpg" alt="Cultural Center" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Cultural Center</h4>
                                 <p>Traditional Venue</p>
                                 <i class="fas fa-search-plus"></i>
@@ -294,11 +401,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="venues">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Conference Hall">
-                        <img src="/placeholder.svg?height=350&width=600" alt="Conference Hall" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="venues">
+                    <a href="images/k.jpg" data-fancybox="gallery" data-caption="Conference Hall">
+                        <img src="images/k.jpg" alt="Conference Hall" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Conference Hall</h4>
                                 <p>Meeting Venue</p>
                                 <i class="fas fa-search-plus"></i>
@@ -307,11 +414,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="venues">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Executive Boardroom">
-                        <img src="/placeholder.svg?height=300&width=600" alt="Boardroom" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="venues">
+                    <a href="images/l.jpg" data-fancybox="gallery" data-caption="Executive Boardroom">
+                        <img src="images/l.jpg" alt="Boardroom" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Executive Boardroom</h4>
                                 <p>Private Meetings</p>
                                 <i class="fas fa-search-plus"></i>
@@ -321,11 +428,11 @@
                 </div>
 
                 <!-- Additional Mixed Content -->
-                <div class="gallery-item" data-category="weddings">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Wedding Cake Cutting">
-                        <img src="/placeholder.svg?height=400&width=600" alt="Cake Cutting" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="weddings">
+                    <a href="images/m.jpg" data-fancybox="gallery" data-caption="Wedding Cake Cutting">
+                        <img src="images/m.jpg" alt="Cake Cutting" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Cake Cutting</h4>
                                 <p>Special Moment</p>
                                 <i class="fas fa-search-plus"></i>
@@ -334,11 +441,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="corporate">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Corporate Gala Dinner">
-                        <img src="/placeholder.svg?height=350&width=600" alt="Corporate Gala" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="corporate">
+                    <a href="images/f.jpg" data-fancybox="gallery" data-caption="Corporate Gala Dinner">
+                        <img src="images/f.jpg" alt="Corporate Gala" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Corporate Gala</h4>
                                 <p>Awards Night</p>
                                 <i class="fas fa-search-plus"></i>
@@ -347,11 +454,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="cultural">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Traditional Feast">
-                        <img src="/placeholder.svg?height=300&width=600" alt="Traditional Feast" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="cultural">
+                    <a href="images/images (8).jpeg" data-fancybox="gallery" data-caption="Traditional Feast">
+                        <img src="images/images (8).jpeg" alt="Traditional Feast" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Traditional Feast</h4>
                                 <p>Cultural Dining</p>
                                 <i class="fas fa-search-plus"></i>
@@ -360,11 +467,11 @@
                     </a>
                 </div>
 
-                <div class="gallery-item" data-category="social">
-                    <a href="/placeholder.svg?height=600&width=800" data-fancybox="gallery" data-caption="Family Reunion">
-                        <img src="/placeholder.svg?height=450&width=600" alt="Family Reunion" loading="lazy">
-                        <div class="gallery-overlay">
-                            <div class="overlay-content">
+                <div class="photo-card" data-category="social">
+                    <a href="images/hero3.jpg" data-fancybox="gallery" data-caption="Family Reunion">
+                        <img src="images/hero3.jpg" alt="Family Reunion" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="photo-overlay" style="display: none;">
+                            <div class="overlay-info">
                                 <h4>Family Reunion</h4>
                                 <p>Together Again</p>
                                 <i class="fas fa-search-plus"></i>
@@ -410,7 +517,7 @@
         <div class="container">
             <h2 class="section-title">Experience Our Venues</h2>
             <div class="video-container">
-                <div class="video-placeholder" style="background-image: url('/placeholder.svg?height=400&width=800');">
+                <div class="video-placeholder" style="background-image: url('images/l.jpg');">
                     <div class="video-overlay">
                         <button class="play-button" aria-label="Play video tour">
                             <i class="fas fa-play"></i>
@@ -425,7 +532,7 @@
 
     <!-- CTA Section -->
     <section class="cta-section">
-        <div class="cta-background" style="background-image: url('/placeholder.svg?height=400&width=1200');">
+        <div class="cta-background" style="background-image: url('images/m.jpg');">
             <div class="cta-overlay">
                 <div class="container">
                     <div class="cta-content">
@@ -514,7 +621,7 @@
 
             // Gallery filtering
             const filterButtons = document.querySelectorAll('.filter-btn');
-            const galleryItems = document.querySelectorAll('.gallery-item');
+            const photoCards = document.querySelectorAll('.photo-card');
 
             filterButtons.forEach(button => {
                 button.addEventListener('click', function() {
@@ -525,7 +632,7 @@
                     this.classList.add('active');
                     
                     // Filter gallery items
-                    galleryItems.forEach(item => {
+                    photoCards.forEach(item => {
                         if (filter === 'all' || item.getAttribute('data-category') === filter) {
                             item.style.display = 'block';
                             setTimeout(() => {
@@ -548,14 +655,14 @@
             let currentlyVisible = 20; // Initially show 20 items
             
             // Initially hide items beyond the first 20
-            galleryItems.forEach((item, index) => {
+            photoCards.forEach((item, index) => {
                 if (index >= currentlyVisible) {
                     item.style.display = 'none';
                 }
             });
 
             loadMoreBtn.addEventListener('click', function() {
-                const hiddenItems = Array.from(galleryItems).slice(currentlyVisible, currentlyVisible + 8);
+                const hiddenItems = Array.from(photoCards).slice(currentlyVisible, currentlyVisible + 8);
                 
                 hiddenItems.forEach((item, index) => {
                     setTimeout(() => {
@@ -569,7 +676,7 @@
                 
                 currentlyVisible += 8;
                 
-                if (currentlyVisible >= galleryItems.length) {
+                if (currentlyVisible >= photoCards.length) {
                     loadMoreBtn.style.display = 'none';
                 }
             });

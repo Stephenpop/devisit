@@ -13,6 +13,507 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --primary-navy: #1a2e5a;
+            --white: #ffffff;
+            --primary-ivory: #f9f5f0;
+            --accent-gold: #d4af37;
+            --text-light: #666666;
+            --overlay-dark: rgba(0, 0, 0, 0.5);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-hero {
+            height: 60vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-image {
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-image: url('images/hero.jpg');
+        }
+        
+        .hero-overlay {
+            background: var(--overlay-dark);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-content {
+            text-align: center;
+            color: var(--white);
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+        
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+        
+        .facilities-overview {
+            padding: 5rem 0;
+            background: var(--primary-ivory);
+            text-align: center;
+        }
+        
+        .section-title {
+            font-family: var(--font-heading);
+            color: var(--primary-navy);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .facility-detail {
+            padding: 5rem 0;
+            background: var(--white);
+        }
+        
+        .alternate {
+            background: var(--primary-ivory);
+        }
+        
+        .facility-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            align-items: center;
+        }
+        
+        .facility-info h2 {
+            font-family: var(--font-heading);
+            color: var(--primary-navy);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .facility-description {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-item i {
+            color: var(--accent-gold);
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .feature-item h4 {
+            margin: 0;
+            color: var(--primary-navy);
+            font-weight: 600;
+        }
+        
+        .feature-item p {
+            margin: 0;
+            color: var(--text-light);
+        }
+        
+        .facility-amenities h4 {
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .facility-amenities ul {
+            list-style: none;
+            padding: 0;
+            color: var(--text-light);
+        }
+        
+        .facility-amenities li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .facility-amenities li:before {
+            content: "•";
+            color: var(--accent-gold);
+            position: absolute;
+            left: 0;
+        }
+        
+        .facility-pricing h4 {
+            color: var(--primary-navy);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .price {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .price span {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .cta-button:hover {
+            background: var(--primary-navy);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        .facility-gallery {
+            position: relative;
+        }
+        
+        .main-image img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .gallery-thumbnails {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .gallery-thumbnails img {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .gallery-thumbnails img:hover {
+            opacity: 0.8;
+        }
+        
+        .gallery-thumbnails img.active {
+            border: 2px solid var(--accent-gold);
+        }
+        
+        .services-section {
+            padding: 5rem 0;
+            background: var(--primary-ivory);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .service-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .comparison-section {
+            padding: 5rem 0;
+            background: var(--white);
+        }
+        
+        .comparison-table-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            overflow-x: auto;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .comparison-table th {
+            background: var(--primary-navy);
+            color: var(--white);
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            color: var(--text-light);
+        }
+        
+        .comparison-table tr:hover td {
+            background: var(--primary-ivory);
+        }
+        
+        .cta-section {
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-background {
+            background-size: cover;
+            background-position: center;
+            background-image: url('images/cta.jpg');
+        }
+        
+        .cta-overlay {
+            background: var(--overlay-dark);
+            padding: 4rem 0;
+        }
+        
+        .cta-content {
+            text-align: center;
+            color: var(--white);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .cta-content h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-buttons {
+            margin-top: 2rem;
+        }
+        
+        .cta-button-secondary {
+            display: inline-block;
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 1rem;
+            transition: var(--transition);
+        }
+        
+        .cta-button-secondary:hover {
+            background: var(--white);
+            color: var(--primary-navy);
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .facility-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .facility-info,
+            .facility-gallery {
+                padding: 0;
+            }
+            
+            .facility-info h2 {
+                font-size: 2rem;
+            }
+            
+            .main-image img {
+                height: 250px;
+                object-fit: cover;
+            }
+            
+            .gallery-thumbnails img {
+                width: 100px;
+                height: 80px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+            }
+            
+            .service-card {
+                padding: 1.5rem;
+            }
+            
+            .comparison-table-wrapper {
+                padding: 0 1rem;
+            }
+            
+            .comparison-table th,
+            .comparison-table td {
+                font-size: 0.9rem;
+                padding: 0.75rem;
+            }
+            
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-overlay {
+                padding: 3rem 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+            }
+            
+            .facility-content {
+                gap: 1.5rem;
+            }
+            
+            .facility-info h2 {
+                font-size: 1.5rem;
+            }
+            
+            .facility-description {
+                font-size: 0.9rem;
+            }
+            
+            .main-image img {
+                height: 200px;
+            }
+            
+            .gallery-thumbnails img {
+                width: 80px;
+                height: 60px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-card h3 {
+                font-size: 1.1rem;
+            }
+            
+            .service-card p {
+                font-size: 0.85rem;
+            }
+            
+            .comparison-table th,
+            .comparison-table td {
+                font-size: 0.8rem;
+                padding: 0.5rem;
+            }
+            
+            .cta-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .cta-button,
+            .cta-button-secondary {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -38,7 +539,7 @@
     </nav>
 
     <section class="page-hero">
-        <div class="hero-image" style="background-image: url('/placeholder.svg?height=600&width=1200');">
+        <div class="hero-image">
             <div class="hero-overlay">
                 <div class="container">
                     <div class="hero-content">
@@ -119,12 +620,12 @@
                 </div>
                 <div class="facility-gallery">
                     <div class="main-image">
-                        <img src="/placeholder.svg?height=400&width=600" alt="Grand Ballroom" loading="lazy">
+                        <img src="images/k.jpg" alt="Grand Ballroom" loading="lazy">
                     </div>
                     <div class="gallery-thumbnails">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Dining Setup" loading="lazy">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Dance Floor" loading="lazy">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Stage Area" loading="lazy">
+                        <img src="images/l.jpg" alt="Dining Setup" loading="lazy">
+                        <img src="images/m.jpg" alt="Dance Floor" loading="lazy">
+                        <img src="images/f.jpg" alt="Stage Area" loading="lazy">
                     </div>
                 </div>
             </div>
@@ -137,12 +638,12 @@
             <div class="facility-content">
                 <div class="facility-gallery">
                     <div class="main-image">
-                        <img src="/placeholder.svg?height=400&width=600" alt="Executive Lounge" loading="lazy">
+                        <img src="images/hero3.jpg" alt="Executive Lounge" loading="lazy">
                     </div>
                     <div class="gallery-thumbnails">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Boardroom Setup" loading="lazy">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Networking Area" loading="lazy">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Presentation Setup" loading="lazy">
+                        <img src="images/catering.jpg" alt="Boardroom Setup" loading="lazy">
+                        <img src="images/IMG-20250928-WA0019.jpg" alt="Networking Area" loading="lazy">
+                        <img src="images/IMG-20250928-WA0019.jpg" alt="Presentation Setup" loading="lazy">
                     </div>
                 </div>
                 <div class="facility-info">
@@ -267,12 +768,12 @@
                 </div>
                 <div class="facility-gallery">
                     <div class="main-image">
-                        <img src="/placeholder.svg?height=400&width=600" alt="Garden Pavilion" loading="lazy">
+                        <img src="images/premium_photo-1724753995771-8ee6954e78da.jpeg" alt="Garden Pavilion" loading="lazy">
                     </div>
                     <div class="gallery-thumbnails">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Ceremony Setup" loading="lazy">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Reception Area" loading="lazy">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Evening Ambiance" loading="lazy">
+                        <img src="images/images (7).jpeg" alt="Ceremony Setup" loading="lazy">
+                        <img src="images/IMG-20250928-WA0019.jpg" alt="Reception Area" loading="lazy">
+                        <img src="images/evening.jpg" alt="Evening Ambiance" loading="lazy">
                     </div>
                 </div>
             </div>
@@ -285,12 +786,12 @@
             <div class="facility-content">
                 <div class="facility-gallery">
                     <div class="main-image">
-                        <img src="/placeholder.svg?height=400&width=600" alt="Conference Hall" loading="lazy">
+                        <img src="images/catering" alt="Conference Hall" loading="lazy">
                     </div>
                     <div class="gallery-thumbnails">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Theater Setup" loading="lazy">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Workshop Setup" loading="lazy">
-                        <img src="/placeholder.svg?height=150&width=200" alt="AV Equipment" loading="lazy">
+                        <img src="images/images (8).jpeg" alt="Theater Setup" loading="lazy">
+                        <img src="images/f.jpg" alt="Workshop Setup" loading="lazy">
+                        <img src="images/m.jpg" alt="AV Equipment" loading="lazy">
                     </div>
                 </div>
                 <div class="facility-info">
@@ -415,12 +916,12 @@
                 </div>
                 <div class="facility-gallery">
                     <div class="main-image">
-                        <img src="/placeholder.svg?height=400&width=600" alt="Cultural Center" loading="lazy">
+                        <img src="images/f.jpg" alt="Cultural Center" loading="lazy">
                     </div>
                     <div class="gallery-thumbnails">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Traditional Ceremony" loading="lazy">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Performance Stage" loading="lazy">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Cultural Décor" loading="lazy">
+                        <img src="images/q.jpg" alt="Traditional Ceremony" loading="lazy">
+                        <img src="images/premium_photo-1724753995771-8ee6954e78da.jpeg" alt="Performance Stage" loading="lazy">
+                        <img src="images/hero3.jpg" alt="Cultural Décor" loading="lazy">
                     </div>
                 </div>
             </div>
@@ -433,12 +934,12 @@
             <div class="facility-content">
                 <div class="facility-gallery">
                     <div class="main-image">
-                        <img src="/placeholder.svg?height=400&width=600" alt="Boardroom" loading="lazy">
+                        <img src="images/hero.jpg" alt="Boardroom" loading="lazy">
                     </div>
                     <div class="gallery-thumbnails">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Conference Table" loading="lazy">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Presentation Setup" loading="lazy">
-                        <img src="/placeholder.svg?height=150&width=200" alt="Executive Meeting" loading="lazy">
+                        <img src="images/IMG-20250928-WA0019.jpg" alt="Conference Table" loading="lazy">
+                        <img src="images/k.jpg" alt="Presentation Setup" loading="lazy">
+                        <img src="images/l.jpg" alt="Executive Meeting" loading="lazy">
                     </div>
                 </div>
                 <div class="facility-info">
@@ -618,7 +1119,7 @@
 
     <!-- CTA Section -->
     <section class="cta-section">
-        <div class="cta-background" style="background-image: url('/placeholder.svg?height=400&width=1200');">
+        <div class="cta-background">
             <div class="cta-overlay">
                 <div class="container">
                     <div class="cta-content">

@@ -18,9 +18,6 @@ function initializeApp() {
   // Initialize forms
   initializeForms();
 
-  // Initialize animations
-  initializeAnimations();
-
   // Initialize gallery
   initializeGallery();
 
@@ -96,13 +93,11 @@ function initializeSliders() {
         fadeEffect: {
           crossFade: true,
         },
-        keyboard: {
-          enabled: true,
-        },
-        mousewheel: {
-          invert: false,
-        },
-        speed: 1000,
+        // Disable mousewheel and keyboard to allow page scrolling
+        mousewheel: false,
+        keyboard: false,
+        // Ensure height is dynamic based on content
+        height: 'auto',
         on: {
           slideChange: function () {
             const activeSlide = this.slides[this.activeIndex];
@@ -437,59 +432,10 @@ Thank you for choosing Owerri Grand Events Centre!
   showNotification(`Invoice emailed to ${booking.customerInfo.email}`, "info");
 }
 
-// Animation Functions
-function initializeAnimations() {
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: "0px 0px -50px 0px",
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        if (entry.target.classList.contains("facility-card") || entry.target.classList.contains("event-card")) {
-          const delay = Array.from(entry.target.parentNode.children).indexOf(entry.target) * 100;
-          entry.target.style.animationDelay = `${delay}ms`;
-        }
-      }
-    });
-  }, observerOptions);
-
-  const animateElements = document.querySelectorAll(
-    ".fade-in, .section-title, .event-card, .gallery-item, .facility-card, .testimonial"
-  );
-  animateElements.forEach((el) => {
-    el.classList.add("fade-in");
-    observer.observe(el);
-  });
-
-  const parallaxElements = document.querySelectorAll(".hero-slide, .welcome-image");
-  if (parallaxElements.length > 0) {
-    let ticking = false;
-    function updateParallax() {
-      const scrolled = window.pageYOffset;
-      parallaxElements.forEach((element) => {
-        const speed = 0.3;
-        const yPos = -(scrolled * speed);
-        element.style.transform = `translate3d(0, ${yPos}px, 0)`;
-      });
-      ticking = false;
-    }
-
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        requestAnimationFrame(updateParallax);
-        ticking = true;
-      }
-    });
-  }
-}
-
 // Gallery Functions
 function initializeGallery() {
   if (typeof Fancybox !== "undefined" && document.querySelector('[data-fancybox="gallery"]')) {
-    Fancybox.bind('[data-fancybox="gallery"]', {
+    Fancybox.bind('[data-fancyb ox="gallery"]', {
       Toolbar: {
         display: [
           { id: "prev", position: "center" },
@@ -518,9 +464,10 @@ function isValidEmail(email) {
 }
 
 function showNotification(message, type = "info") {
+  // Remove existing notifications immediately
   const existingNotifications = document.querySelectorAll(".notification");
   existingNotifications.forEach((notification) => {
-    removeNotification(notification);
+    notification.parentNode.removeChild(notification);
   });
 
   const notification = document.createElement("div");
